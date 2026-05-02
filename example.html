@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XFACE</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(145deg, #0a0a0f 0%, #12121a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      direction: ltr;
+    }
+
+    .glass-container {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(18, 18, 30, 0.7);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 
+        0 30px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 1px 0 rgba(255, 255, 255, 0.05) inset;
+      transition: all 0.3s ease;
+    }
+
+    .header-glow {
+      position: relative;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      padding: 35px 25px 30px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .header-glow::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+      animation: rotateGlow 8s linear infinite;
+    }
+
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .header-glow::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.5), transparent);
+    }
+
+    .logo-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-name {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #00d4ff, #7b2ff7, #ff2d95);
+      background-size: 200% 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .version-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 18px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #00d4ff;
+      letter-spacing: 1px;
+    }
+
+    .dev-tag {
+      margin-top: 8px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.5);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .content-area {
+      padding: 25px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .date-chip {
+      padding: 5px 12px;
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.2);
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #00d4ff;
+    }
+
+    .support-banner {
+      text-align: center;
+      margin-bottom: 16px;
+      padding: 10px;
+      background: linear-gradient(135deg, rgba(206, 17, 38, 0.15), rgba(0, 122, 61, 0.15), rgba(255, 255, 255, 0.15), rgba(0, 122, 61, 0.15), rgba(206, 17, 38, 0.15));
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .feature-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .badge-new {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      background: linear-gradient(135deg, #00d4ff, #0098cc);
+      color: #000;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-fix {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      background: rgba(0, 212, 255, 0.15);
+      color: #00d4ff;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .badge-more {
+      flex-shrink: 0;
+      padding: 3px 8px;
+      background: rgba(123, 47, 247, 0.15);
+      color: #7b2ff7;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid rgba(123, 47, 247, 0.2);
+    }
+
+    .feature-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      margin: 20px 0;
+    }
+
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-link:hover::before {
+      left: 100%;
+    }
+
+    .btn-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-telegram { background: linear-gradient(135deg, #0088cc, #1da1f2); }
+    .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .btn-instagram { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .btn-youtube { background: linear-gradient(135deg, #ff0000, #cc0000); }
+    .btn-twitter { background: linear-gradient(135deg, #1da1f2, #0d8bd9); }
+    .btn-contact { background: linear-gradient(135deg, #7b2ff7, #5a1dc7); }
+
+    .footer-area {
+      text-align: center;
+      padding: 20px 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-text {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .footer-dev {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: 4px;
+    }
+
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(0, 212, 255, 0.3);
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: rgba(30, 30, 46, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      max-width: 350px;
+      width: 90%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-box h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .modal-box p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .modal-close {
+      padding: 10px 24px;
+      background: linear-gradient(135deg, #00d4ff, #0098cc);
+      border: none;
+      border-radius: 12px;
+      color: #000;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particlesContainer"></div>
+
+  <div class="glass-container">
+    <div class="header-glow">
+      <div class="logo-text">
+        <div class="brand-name">XWA</div>
+        <div class="version-badge">V19.00</div>
+        <div class="dev-tag">by @blastkep</div>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">What's New</span>
+          <span class="date-chip">12/02/2026</span>
+        </div>
+
+        <div class="support-banner">
+          🇵🇸 Prayers for Palestine 🇵🇸
+        </div>
+
+        <ul class="feature-list" id="featureList">
+        </ul>
+      </div>
+
+      <div class="divider"></div>
+
+      <div style="text-align: center; margin-bottom: 16px;">
+        <span style="background: linear-gradient(135deg, #00d4ff, #7b2ff7, #ff2d95); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; font-size: 16px;">Connect with Developer</span>
+      </div>
+
+      <div class="links-grid">
+        <a href="https://t.me/blastkep" class="btn-link" target="_blank" style="background: rgba(0, 136, 204, 0.15); border: 1px solid rgba(0, 136, 204, 0.25);">
+          <span class="btn-icon btn-telegram"><i class="fab fa-telegram-plane"></i></span>
+          Telegram Channel
+        </a>
+
+        <a href="https://wa.me/6289513506525" class="btn-link" target="_blank" style="background: rgba(37, 211, 102, 0.15); border: 1px solid rgba(37, 211, 102, 0.25);">
+          <span class="btn-icon btn-whatsapp"><i class="fab fa-whatsapp"></i></span>
+          WhatsApp: +62 895-1350-6525
+        </a>
+
+        <a href="https://instagram.com/xornot" class="btn-link" target="_blank" style="background: rgba(220, 39, 67, 0.15); border: 1px solid rgba(220, 39, 67, 0.25);">
+          <span class="btn-icon btn-instagram"><i class="fab fa-instagram"></i></span>
+          Instagram: @xornot
+        </a>
+
+        <a href="#" class="btn-link" id="btnContact" style="background: rgba(123, 47, 247, 0.15); border: 1px solid rgba(123, 47, 247, 0.25);">
+          <span class="btn-icon btn-contact"><i class="fas fa-paper-plane"></i></span>
+          Direct Message Developer
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-area">
+      <div class="footer-text">XWA by @blastkep</div>
+      <div class="footer-dev">Made with ❤️ | All rights reserved</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <h3>📬 Contact Developer</h3>
+      <p>Telegram: <strong>@blastkep</strong><br>WA: <strong>+62 895-1350-6525</strong><br>IG: <strong>@xornot</strong></p>
+      <button class="modal-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const features = [
+      { type: 'new', text: 'Custom profile covers! Personalize your profile with unique cover images and show off your style.' },
+      { type: 'new', text: 'Status notifications! Get notified instantly when contacts post new statuses. Never miss an update!' },
+      { type: 'new', text: 'New navigation icons! Fresh icons added to main screen and chat screen for faster, easier browsing.' },
+      { type: 'new', text: 'Message delay fixed! Issue with delayed sending/receiving messages resolved for smooth, fast experience.' },
+      { type: 'fix', text: 'Enhanced anti-ban protection for safer usage.' },
+      { type: 'fix', text: 'General performance and stability improvements.' },
+      { type: 'more', text: 'Additional fixes and optimizations for better performance and stability.' },
+    ];
+
+    const featureList = document.getElementById('featureList');
+    features.forEach(f => {
+      const li = document.createElement('li');
+      li.className = 'feature-item';
+      let badgeClass = 'badge-new';
+      let badgeText = 'NEW';
+      if (f.type === 'fix') { badgeClass = 'badge-fix'; badgeText = 'FIX'; }
+      if (f.type === 'more') { badgeClass = 'badge-more'; badgeText = 'MORE'; }
+      li.innerHTML = `<span class="${badgeClass}">${badgeText}</span><span class="feature-text">${f.text}</span>`;
+      featureList.appendChild(li);
+    });
+
+    const btnContact = document.getElementById('btnContact');
+    const modalOverlay = document.getElementById('modalOverlay');
+
+    btnContact.addEventListener('click', (e) => {
+      e.preventDefault();
+      modalOverlay.classList.add('active');
+    });
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) {
+        modalOverlay.classList.remove('active');
+      }
+    });
+
+    function closeModal() {
+      modalOverlay.classList.remove('active');
+    }
+
+    const particlesContainer = document.getElementById('particlesContainer');
+    for (let i = 0; i < 30; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      const size = Math.random() * 4 + 2;
+      particle.style.width = size + 'px';
+      particle.style.height = size + 'px';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDuration = Math.random() * 6 + 6 + 's';
+      particle.style.animationDelay = Math.random() * 5 + 's';
+      particlesContainer.appendChild(particle);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
